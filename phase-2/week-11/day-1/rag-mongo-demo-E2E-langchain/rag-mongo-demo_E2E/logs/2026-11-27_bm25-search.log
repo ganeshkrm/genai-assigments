@@ -1,0 +1,1 @@
+{"timestamp":"2026-11-27T03:13:46.842+05:30","action":"bm25-search","method":"POST","path":"/api/search/bm25","status":"success","latencyMs":518,"request":{"query":"billing execution","limit":3},"response":{"httpStatus":200,"resultCount":3,"success":true}}

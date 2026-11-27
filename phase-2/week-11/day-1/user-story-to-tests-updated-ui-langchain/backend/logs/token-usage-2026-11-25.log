@@ -1,0 +1,7 @@
+{"timestamp":"2026-11-25T02:22:58.255+05:30","provider":"groq","model":"openai/gpt-oss-120b","promptTokens":0,"completionTokens":0,"totalTokens":0,"status":"rate_limited","attempt":1,"error":"Simulated 429 rate limit for model \"openai/gpt-oss-120b\" (SIMULATE_429=primary)"}
+{"timestamp":"2026-11-25T02:23:01.205+05:30","provider":"groq","model":"openai/gpt-oss-20b","promptTokens":375,"completionTokens":1312,"totalTokens":1687,"status":"success","attempt":2}
+{"timestamp":"2026-11-25T02:23:28.639+05:30","provider":"groq","model":"openai/gpt-oss-120b","promptTokens":0,"completionTokens":0,"totalTokens":0,"status":"rate_limited","attempt":1,"error":"Simulated 429 rate limit for model \"openai/gpt-oss-120b\" (SIMULATE_429=primary)"}
+{"timestamp":"2026-11-25T02:23:31.335+05:30","provider":"groq","model":"openai/gpt-oss-20b","promptTokens":422,"completionTokens":2234,"totalTokens":2656,"status":"success","attempt":2}
+{"timestamp":"2026-11-25T02:23:48.212+05:30","provider":"groq","model":"openai/gpt-oss-120b","promptTokens":0,"completionTokens":0,"totalTokens":0,"status":"rate_limited","attempt":1,"error":"Simulated 429 rate limit for model \"openai/gpt-oss-120b\" (SIMULATE_429=primary)"}
+{"timestamp":"2026-11-25T02:23:51.952+05:30","provider":"groq","model":"openai/gpt-oss-20b","promptTokens":421,"completionTokens":2053,"totalTokens":2474,"status":"success","attempt":2}
+{"timestamp":"2026-11-25T02:29:03.510+05:30","provider":"groq","model":"openai/gpt-oss-120b","promptTokens":383,"completionTokens":1403,"totalTokens":1786,"status":"success","attempt":1}

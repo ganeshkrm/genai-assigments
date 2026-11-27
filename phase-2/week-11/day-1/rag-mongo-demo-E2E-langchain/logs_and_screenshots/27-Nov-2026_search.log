@@ -1,0 +1,1 @@
+{"timestamp":"27-Nov-2026 16:51:20.514 +05:30","action":"search","method":"POST","path":"/api/search","status":"success","latencyMs":10289,"request":{"query":"test date format","limit":1},"response":{"httpStatus":200,"resultCount":1,"cost":6.000000000000001e-8,"provider":"openai","model":"text-embedding-3-small","success":true}}
