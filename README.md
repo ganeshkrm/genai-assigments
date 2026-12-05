@@ -36,7 +36,7 @@ Postman collection. Day 2 covers a no-code Playwright run against the Leaftaps C
 
 ---
 
-## Phase 2 - Agents, RAG and production patterns (weeks 5-11)
+## Phase 2 - Agents, RAG and production patterns (weeks 5-12)
 
 **Week 5 - n8n Document QA agent**
 An n8n workflow that reads a PDF from disk, extracts its text and answers
@@ -76,3 +76,10 @@ Both applications migrated to LangChain:
 - `rag-mongo-demo-E2E-langchain` - embedding provider switched from Mistral to
   OpenAI, request/response logging, persistent conversation memory with a Memory
   Chat UI, and Swagger API docs.
+
+**Week 12 - LLM evaluation with DeepEval**
+`deepeval-demo-assignment`, a Node/Express API fronting a Python/FastAPI DeepEval
+service that scores generated answers across direct, LLM and RAG evaluation flows.
+Adds safety metrics - bias, toxicity and PII leakage (all lower-is-better, with
+leakage inverted from DeepEval's privacy-preservation score) - alongside
+conversation completeness, plus per-action request logging and Swagger API docs.
