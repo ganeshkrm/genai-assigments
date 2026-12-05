@@ -1,0 +1,48 @@
+Scenario 1:
+  {
+    "query": "What is unit testing?",
+    "output": "Unit testing verifies individual functions, methods, or components in isolation.",
+    "context": [
+      "Unit testing is a testing technique used to verify individual functions, methods, or software components in isolation."
+    ],
+    "metric": "hallucination"
+  }
+
+Scenario 2:
+  {
+    "query": "What is acceptance testing?",
+    "output": "Acceptance testing verifies whether a system satisfies business requirements and is ready for delivery.",
+    "context": [
+      "Acceptance testing determines whether a software system meets its business requirements and is ready to be delivered to users."
+    ],
+    "metric": "hallucination"
+  }
+Scenario 3:
+  {
+    "query": "What is cross-browser testing?",
+    "output": "Cross-browser testing verifies that a web application works correctly across different browsers.",
+    "context": [
+      "Cross-browser testing checks whether a web application functions correctly and consistently across different web browsers."
+    ],
+    "metric": "hallucination"
+  }
+Scenario 4:
+  {
+    "query": "What is defect severity?",
+    "output": "Defect severity represents the level of impact a software defect has on the application's functionality.",
+    "context": [
+      "Defect severity describes how significantly a software defect affects the functionality of an application."
+    ],
+    "metric": "hallucination"
+  }
+
+Scenario 5:
+  {
+    "query": "What is exploratory testing?",
+    "output": "Exploratory testing involves learning, designing, and executing tests at the same time without relying entirely on predefined test cases.",
+    "context": [
+      "Exploratory testing is an approach in which testers simultaneously learn the application, design tests, and execute them without depending completely on predefined test cases."
+    ],
+    "metric": "hallucination"
+  }
+]

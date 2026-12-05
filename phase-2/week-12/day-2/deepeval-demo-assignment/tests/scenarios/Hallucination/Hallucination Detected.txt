@@ -1,0 +1,47 @@
+Scenario 1:
+  {
+    "query": "Which browsers does Playwright support?",
+    "output": "Playwright supports only the Google Chrome browser and cannot execute tests on Firefox or WebKit.",
+    "context": [
+      "Playwright supports Chromium, Firefox, and WebKit browsers."
+    ],
+    "metric": "hallucination"
+  }
+
+Scenario 2:
+  {
+    "query": "What does HTTP status code 201 mean?",
+    "output": "HTTP status code 201 means that the requested resource was not found on the server.",
+    "context": [
+      "HTTP status code 201 indicates that a new resource was successfully created."
+    ],
+    "metric": "hallucination"
+  }
+Scenario 3:
+  {
+    "query": "When should regression testing be performed?",
+    "output": "Regression testing is performed only before the first version of an application is developed and is unnecessary after code changes.",
+    "context": [
+      "Regression testing is performed after code changes to verify that existing functionality continues to work correctly."
+    ],
+    "metric": "hallucination"
+  }
+Scenario 4:
+  {
+    "query": "What happens after three unsuccessful login attempts?",
+    "output": "The application permanently deletes the user's account after three unsuccessful login attempts.",
+    "context": [
+      "The application temporarily locks the user's account for 30 minutes after three unsuccessful login attempts."
+    ],
+    "metric": "hallucination"
+  }
+Scenario 5:
+  {
+    "query": "What is the maximum supported file-upload size?",
+    "output": "The application supports files up to 100 MB and accepts every file format.",
+    "context": [
+      "The maximum supported file size is 10 MB. Only PDF, PNG, and JPEG files are accepted."
+    ],
+    "metric": "hallucination"
+  }
+]

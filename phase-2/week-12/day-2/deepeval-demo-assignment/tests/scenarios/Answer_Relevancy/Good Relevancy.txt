@@ -1,0 +1,33 @@
+
+Scenario 1:
+  {
+    "query": "How do I verify that a user has logged in successfully?",
+    "output": "Verify that the user is redirected to the dashboard, the correct username is displayed, and a valid authenticated session is created.",
+    "metric": "answer_relevancy"
+  }
+
+Scenario 2:
+  {
+    "query": "What should happen when a user enters an invalid OTP?",
+    "output": "The application should reject the OTP, display an appropriate error message, and allow another attempt based on the configured retry limit.",
+    "metric": "answer_relevancy"
+  }
+Scenario 3:
+  {
+    "query": "How can I test the logout functionality?",
+    "output": "Log in, select the logout option, and verify that the session is terminated, the login page is displayed, and protected pages cannot be accessed using the browser's Back button.",
+    "metric": "answer_relevancy"
+  }
+Scenario 4:
+  {
+    "query": "What should I validate in an API response?",
+    "output": "Validate the status code, response body, headers, schema, response time, and whether the returned data matches the request and business requirements.",
+    "metric": "answer_relevancy"
+  }
+
+Scenario 5:
+  {
+    "query": "How do I test a mandatory form field?",
+    "output": "Leave the field empty, submit the form, and verify that submission is prevented and a clear validation message is displayed near the mandatory field.",
+    "metric": "answer_relevancy"
+  }

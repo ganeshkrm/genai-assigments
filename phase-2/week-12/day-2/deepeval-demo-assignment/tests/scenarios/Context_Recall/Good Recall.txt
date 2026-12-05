@@ -1,0 +1,72 @@
+Scenario 1:
+
+  {
+    "metric": "contextual_recall",
+    "query": "How should the login functionality be tested?",
+    "expected_output": "Test valid login, invalid credentials, empty fields, account lockout, password masking, and session creation.",
+    "context": [
+      "Login testing guide: Verify successful authentication using valid credentials and confirm that a session is created.",
+      "Negative testing guide: Test incorrect usernames, incorrect passwords, and empty mandatory fields.",
+      "Security guide: Verify password masking and account lockout after repeated failed login attempts."
+    ],
+    "output": "N/A"
+  }
+
+Scenario 2:
+  {
+    "metric": "contextual_recall",
+    "query": "What should be tested in a file-upload feature?",
+    "expected_output": "Test supported formats, maximum file size, corrupted files, duplicate uploads, upload cancellation, and malicious files.",
+    "context": [
+      "File-upload requirements: Only PDF, PNG, and JPEG files are supported, with a maximum size of 10 MB.",
+      "Negative scenarios: Verify corrupted files, unsupported formats, and duplicate-file uploads.",
+      "User-action scenarios: Verify that users can cancel an upload before completion.",
+      "Security requirements: Scan uploaded files and reject files containing malicious content."
+    ],
+    "output": "N/A"
+  }
+
+Scenario 3:
+  {
+    "metric": "contextual_recall",
+    "query": "How should an e-commerce checkout process be tested?",
+    "expected_output": "Verify cart totals, shipping charges, taxes, discount codes, payment processing, and order confirmation.",
+    "context": [
+      "Cart-validation document: Verify product prices, quantities, subtotals, and final cart totals.",
+      "Checkout requirements: Calculate shipping charges and taxes based on the customer's location.",
+      "Promotion guide: Validate active, expired, invalid, and usage-limited discount codes.",
+      "Payment guide: Verify successful, failed, cancelled, and duplicate payment transactions.",
+      "Order-processing guide: Display an order-confirmation page and send a confirmation email after successful payment."
+    ],
+    "output": "N/A"
+  }
+
+Scenario 4:
+  {
+    "metric": "contextual_recall",
+    "query": "What validations are required when testing a REST API?",
+    "expected_output": "Validate status codes, response schema, headers, authentication, response time, and error messages.",
+    "context": [
+      "API validation guide: Verify HTTP status codes and confirm that the response body matches the defined JSON schema.",
+      "Header-validation guide: Check Content-Type, authorization, caching, and other required response headers.",
+      "API security guide: Test valid, missing, expired, and invalid authentication tokens.",
+      "Performance requirement: API responses must be returned within the specified response-time limit.",
+      "Error-handling guide: APIs must return clear error messages for invalid requests and unavailable resources."
+    ],
+    "output": "N/A"
+  }
+
+Scenario 5:
+  {
+    "metric": "contextual_recall",
+    "query": "How should the password-reset functionality be tested?",
+    "expected_output": "Verify registered and unregistered emails, reset-link delivery, token expiry, single-use links, password rules, and successful login with the new password.",
+    "context": [
+      "Password-reset workflow: Registered users receive a password-reset link by email.",
+      "User-validation requirement: Unregistered email addresses must not reveal whether an account exists.",
+      "Security requirements: Reset tokens expire after 30 minutes and become invalid immediately after use.",
+      "Password policy: New passwords must satisfy the configured length and character requirements.",
+      "Post-reset verification: The user must be able to log in with the new password, while the old password must be rejected."
+    ],
+    "output": "N/A"
+  }

@@ -1,0 +1,34 @@
+Scenario 1:
+  {
+    "query": "How do I test the maximum character limit of a text field?",
+    "output": "Selenium supports automation across Chrome, Firefox, and Edge browsers.",
+    "metric": "answer_relevancy"
+  }
+
+Scenario 2:
+  {
+    "query": "What should happen when a payment transaction fails?",
+    "output": "A test plan describes the scope, objectives, resources, and schedule of testing activities.",
+    "metric": "answer_relevancy"
+  }
+
+Scenario 3:
+  {
+    "query": "How can I verify that an email notification was sent successfully?",
+    "output": "Load testing evaluates application behaviour under a large number of concurrent users.",
+    "metric": "answer_relevancy"
+  }
+
+Scenario 4:
+  {
+    "query": "What should I test in a dropdown field?",
+    "output": "HTTP status code 201 indicates that a new resource was successfully created.",
+    "metric": "answer_relevancy"
+  }
+
+Scenario 5:
+  {
+    "query": "How do I validate the sorting functionality of a table?",
+    "output": "Appium is an open-source framework used for automating mobile applications.",
+    "metric": "answer_relevancy"
+  }

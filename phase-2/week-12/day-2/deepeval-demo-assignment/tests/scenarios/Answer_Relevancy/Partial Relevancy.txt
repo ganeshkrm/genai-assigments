@@ -1,0 +1,39 @@
+Scenario 1:
+
+{
+  "metric": "answer_relevancy",
+  "query": "What is load testing?",
+  "output": "Load testing checks application behaviour under the expected number of users. It also verifies the colours, fonts, and alignment of UI elements."
+}
+
+Scenario 2:
+
+{
+  "metric": "answer_relevancy",
+  "query": "What is API testing?",
+  "output": "API testing validates requests and responses between software systems. It verifies status codes and response data. It is also used to test the physical screen size of mobile devices."
+}
+
+Scenario 3:
+
+{
+  "metric": "answer_relevancy",
+  "query": "What is compatibility testing?",
+  "output": "Compatibility testing verifies an application across different browsers. It also tests different operating systems and devices. It helps identify environment-specific issues. It is primarily used to validate database backup schedules."
+}
+
+Scenario 4:
+
+{
+  "metric": "answer_relevancy",
+  "query": "What is security testing?",
+  "output": "Security testing identifies vulnerabilities and protects application data. Test cases can be stored in Jira, automation scripts can run in Chrome, and performance reports show response times."
+}
+
+Scenario 5:
+
+{
+  "metric": "answer_relevancy",
+  "query": "Why is test data important in software testing?",
+  "output": "Test data helps testers validate an application using different input conditions. It also determines which programming language developers must use to build the application."
+}

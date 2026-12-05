@@ -1,0 +1,62 @@
+Scenario 1:
+
+{
+  "query": "What are the characteristics of Cypress?",
+  "output": "Cypress is an open-source testing framework for web applications. It supports JavaScript and TypeScript, provides automatic waiting, and can directly automate native Android applications.",
+  "context": [
+    "Cypress is an open-source framework used for testing web applications.",
+    "Cypress supports tests written in JavaScript and TypeScript.",
+    "Cypress provides automatic waiting for commands and assertions.",
+    "Cypress does not directly automate native Android applications."
+  ],
+  "metric": "hallucination"
+}
+
+Scenario 2:
+
+{
+  "query": "What are the features of Postman?",
+  "output": "Postman can send HTTP requests and validate API responses. It supports automated API collections, but it cannot use environment variables.",
+  "context": [
+    "Postman allows users to send HTTP requests and validate API responses.",
+    "Postman supports automated execution of API collections.",
+    "Postman allows users to create and use environment variables."
+  ],
+  "metric": "hallucination"
+}
+
+Scenario 3:
+{
+  "query": "What are the capabilities of JMeter?",
+  "output": "JMeter can perform performance testing and simulate concurrent users. However, it supports only one virtual user and cannot test APIs.",
+  "context": [
+    "JMeter is used for performance and load testing.",
+    "JMeter can simulate multiple concurrent users.",
+    "JMeter supports tests with many virtual users.",
+    "JMeter can test HTTP and REST API endpoints."
+  ],
+  "metric": "hallucination"
+}
+Scenario 4:
+{
+  "query": "What does Appium support?",
+  "output": "Appium is an open-source mobile automation framework. It supports only Android applications and requires access to the application's source code.",
+  "context": [
+    "Appium is an open-source framework used for mobile application automation.",
+    "Appium supports both Android and iOS applications.",
+    "Appium can automate applications without requiring access to their source code."
+  ],
+  "metric": "hallucination"
+}
+Scenario 5:
+{
+  "query": "What are the features of TestNG?",
+  "output": "TestNG is a Java testing framework. It does not support test grouping, cannot execute tests in parallel, and does not provide annotations.",
+  "context": [
+    "TestNG is a testing framework designed for Java applications.",
+    "TestNG supports organizing tests into groups.",
+    "TestNG supports parallel test execution.",
+    "TestNG provides annotations such as BeforeMethod, AfterMethod, and Test."
+  ],
+  "metric": "hallucination"
+}

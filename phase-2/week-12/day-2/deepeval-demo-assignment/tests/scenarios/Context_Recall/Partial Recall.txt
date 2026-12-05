@@ -1,0 +1,66 @@
+Scenario 1:
+
+{
+    "query": "Generate test cases for fund transfer",
+    "context": [
+        "Validate sufficient balance",
+        "Validate beneficiary account exists",
+        "Validate OTP authentication"
+    ],
+    "output": "1. Validate sufficient balance 2. Validate beneficiary account exists 3. Validate OTP authentication",
+    "expected_output": "1. Validate sufficient balance 2. Validate beneficiary account exists 3. Validate transfer limit per day 4. Handle same account transfer restriction 5. Validate OTP authentication",
+    "metric": "contextual_recall"
+}
+
+Scenario 2:
+
+{
+  "metric": "contextual_recall",
+  "query": "How should a report-download feature be tested?",
+  "expected_output": "Verify file format, downloaded content, filename, download permissions, large reports, and failed-download handling.",
+  "context": [
+    "Reports must be downloadable in PDF and Excel formats.",
+    "The downloaded report must contain the same data displayed in the application.",
+    "Downloaded files must follow the configured report-naming convention."
+  ],
+  "output": "N/A"
+}
+Scenario 3:
+
+{
+  "metric": "contextual_recall",
+  "query": "What should be verified when testing a banking beneficiary feature?",
+  "expected_output": "Verify beneficiary creation, account-number validation, duplicate prevention, activation delay, beneficiary deletion, and transfer limits.",
+  "context": [
+    "Users can create a beneficiary by entering the beneficiary name, bank and account details.",
+    "The system must validate the beneficiary's account number before registration.",
+    "The same beneficiary account must not be registered more than once.",
+    "A newly added beneficiary becomes active only after the configured waiting period."
+  ],
+  "output": "N/A"
+}
+Scenario 4:
+
+{
+  "metric": "contextual_recall",
+  "query": "How should a flight-booking cancellation feature be tested?",
+  "expected_output": "Verify cancellation eligibility, cancellation charges, refund amount, refund processing time, seat availability update, and cancellation confirmation.",
+  "context": [
+    "Only eligible flight bookings can be cancelled before the configured departure deadline.",
+    "The applicable cancellation charge must be deducted according to the fare rules."
+  ],
+  "output": "N/A"
+}
+Scenario 5:
+{
+  "metric": "contextual_recall",
+  "query": "How should an employee leave-management feature be tested?",
+  "expected_output": "Verify leave application, available balance, manager approval, leave rejection, overlapping dates, holiday calculation, cancellation, email notification, and leave-history updates.",
+  "context": [
+    "Employees must be able to submit leave applications by selecting a leave type and date range.",
+    "The system must display and validate the employee's available leave balance.",
+    "Managers must be able to approve submitted leave requests.",
+    "Managers must be able to reject leave requests with a reason."
+  ],
+  "output": "N/A"
+}

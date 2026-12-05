@@ -1,0 +1,73 @@
+Scenario 1:
+  {
+    "query": "How should an invalid promo code be tested?",
+    "context": [
+      "The application must display an error message for an invalid promo code.",
+      "Employee attendance reports are generated monthly.",
+      "An invalid promo code must not reduce the order total.",
+      "Users can update their profile photographs."
+    ],
+    "expected_output": "Enter an invalid promo code, verify the error message, and confirm that the order total is not reduced.",
+    "output": "Enter an invalid promo code, verify the error message, and confirm that the order total is not reduced.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 2:
+  {
+    "query": "How should an expired user session be tested?",
+    "context": [
+      "A user session must expire after the configured inactivity period.",
+      "The file-upload feature supports PDF documents.",
+      "Expired sessions must redirect users to the login page.",
+      "Product prices include applicable taxes.",
+      "Protected pages must not be accessible after session expiration."
+    ],
+    "expected_output": "Wait until the session expires, verify redirection to the login page, and confirm that protected pages cannot be accessed.",
+    "output": "Wait until the session expires, verify redirection to the login page, and confirm that protected pages cannot be accessed.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 3:
+  {
+    "query": "How can I verify the deletion of a customer address?",
+    "context": [
+      "Users can delete a saved address from their profile.",
+      "API responses must be returned within two seconds.",
+      "The deleted address must disappear from the saved-address list.",
+      "Users receive reward points after completing an order."
+    ],
+    "expected_output": "Delete a saved address and verify that it no longer appears in the customer's address list.",
+    "output": "Delete a saved address and verify that it no longer appears in the customer's address list.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 4:
+  {
+    "query": "How should a failed document upload be handled?",
+    "context": [
+      "Display an error message when a document upload fails.",
+      "Users can search products using keywords.",
+      "A failed document must not appear in the uploaded-document list.",
+      "Invoices can be downloaded in PDF format.",
+      "The user must be allowed to retry the failed upload."
+    ],
+    "expected_output": "Display an upload-failure message, ensure the failed document is not listed, and allow the user to retry.",
+    "output": "Display an upload-failure message, ensure the failed document is not listed, and allow the user to retry.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 5:
+  {
+    "query": "How should an inactive user account be tested?",
+    "context": [
+      "Inactive accounts must not be allowed to log in.",
+      "The shopping cart displays the total number of products.",
+      "The application must display an account-inactive message.",
+      "Users can sort search results by price.",
+      "An administrator can reactivate an inactive account."
+    ],
+    "expected_output": "Attempt to log in with an inactive account, verify that access is denied, check the inactive-account message, and confirm that an administrator can reactivate the account.",
+    "output": "Attempt to log in with an inactive account, verify that access is denied, check the inactive-account message, and confirm that an administrator can reactivate the account.",
+    "metric": "contextual_precision"
+  }
+]

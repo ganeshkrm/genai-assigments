@@ -1,0 +1,60 @@
+Scenario 1:
+  {
+    "query": "How should a password-expiry feature be tested?",
+    "context": [
+      "Guide for testing product search filters",
+      "Shopping-cart tax-calculation requirements"
+    ],
+    "output": "Set an expired password, attempt to log in, and verify that the user is required to create a new password.",
+    "expected_output": "Set an expired password, attempt to log in, and verify that the user is required to create a new password.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 2:
+  {
+    "query": "How do I validate the response time of an API?",
+    "context": [
+      "Mobile application screen-orientation testing",
+      "Instructions for configuring email notifications"
+    ],
+    "output": "Send the API request, measure the response time, and verify that it is within the specified performance limit.",
+    "expected_output": "Send the API request, measure the response time, and verify that it is within the specified performance limit.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 3:
+  {
+    "query": "How should duplicate user registration be tested?",
+    "context": [
+      "Database-backup scheduling process",
+      "Browser compatibility requirements for the payment page"
+    ],
+    "output": "Register a user and attempt another registration with the same email address. Verify that the duplicate registration is rejected.",
+    "expected_output": "Register a user and attempt another registration with the same email address. Verify that the duplicate registration is rejected.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 4:
+  {
+    "query": "How can I test an application's auto-save feature?",
+    "context": [
+      "API authentication using OAuth tokens",
+      "Guidelines for classifying defect severity"
+    ],
+    "output": "Enter data, wait for the configured auto-save interval, refresh the page, and verify that the saved data is restored.",
+    "expected_output": "Enter data, wait for the configured auto-save interval, refresh the page, and verify that the saved data is restored.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 5:
+  {
+    "query": "How should the maximum login-attempt limit be tested?",
+    "context": [
+      "File-upload format and size restrictions",
+      "Order-cancellation and refund-processing rules"
+    ],
+    "output": "Enter incorrect credentials until the maximum attempt limit is reached and verify that further login attempts are blocked.",
+    "expected_output": "Enter incorrect credentials until the maximum attempt limit is reached and verify that further login attempts are blocked.",
+    "metric": "contextual_precision"
+  }
+]

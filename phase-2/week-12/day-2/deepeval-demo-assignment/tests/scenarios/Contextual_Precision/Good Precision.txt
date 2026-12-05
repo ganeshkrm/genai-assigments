@@ -1,0 +1,64 @@
+Scenario 1 :
+  {
+    "query": "How should a failed payment transaction be handled?",
+    "context": [
+      "Display a clear failure message when the payment is unsuccessful.",
+      "Do not create a confirmed order for a failed payment.",
+      "Allow the customer to retry the payment using the same or a different payment method."
+    ],
+    "output": "Display a failure message, avoid confirming the order, and allow the customer to retry the payment.",
+    "expected_output": "Display a failure message, avoid confirming the order, and allow the customer to retry the payment.",
+    "metric": "contextual_precision"
+  }
+Scenario 2 :
+  {
+    "query": "How do I test account lockout functionality?",
+    "context": [
+      "Enter an incorrect password repeatedly until the configured failed-attempt limit is reached.",
+      "Verify that the account is locked after reaching the failed-attempt limit.",
+      "Confirm that the locked user cannot log in even with the correct password until the account is unlocked."
+    ],
+    "output": "Submit incorrect passwords until the attempt limit is reached, verify that the account is locked, and confirm that login remains blocked until unlocking.",
+    "expected_output": "Submit incorrect passwords until the attempt limit is reached, verify that the account is locked, and confirm that login remains blocked until unlocking.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 3 :
+  {
+    "query": "How should expired authentication tokens be tested?",
+    "context": [
+      "Send an API request using an expired authentication token.",
+      "The API must reject an expired token with HTTP status code 401.",
+      "The response must not expose protected information when authentication fails."
+    ],
+    "output": "Send a request with an expired token, verify the 401 response, and confirm that no protected information is returned.",
+    "expected_output": "Send a request with an expired token, verify the 401 response, and confirm that no protected information is returned.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 4:
+  {
+    "query": "How can I verify the removal of a product from a shopping cart?",
+    "context": [
+      "Add a product to the shopping cart and select the Remove option.",
+      "Verify that the selected product disappears from the cart.",
+      "Confirm that the cart quantity and total amount are recalculated after removal."
+    ],
+    "output": "Remove the selected product and verify that it disappears from the cart and that the quantity and total amount are recalculated.",
+    "expected_output": "Remove the selected product and verify that it disappears from the cart and that the quantity and total amount are recalculated.",
+    "metric": "contextual_precision"
+  }
+
+Scenario 5 :
+  {
+    "query": "How should the resend-OTP feature be tested?",
+    "context": [
+      "Select Resend OTP after the configured waiting period.",
+      "Verify that a new OTP is delivered to the registered contact method.",
+      "Confirm that the previously generated OTP becomes invalid after the new OTP is issued."
+    ],
+    "output": "Select Resend OTP after the waiting period, verify that a new OTP is received, and confirm that the previous OTP is invalid.",
+    "expected_output": "Select Resend OTP after the waiting period, verify that a new OTP is received, and confirm that the previous OTP is invalid.",
+    "metric": "contextual_precision"
+  }
+]

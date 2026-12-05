@@ -1,0 +1,73 @@
+Scenario 1:
+{
+  "query": "Salesforce login troubleshooting Steps",
+  "context": [
+    "Chennai office holiday list 2025.",
+    "Salesforce Lightning theming and branding guide.",
+    "ServiceNow SSO configuration overview."
+  ],
+  "output": "Steps to resolve Salesforce login issues: verify username, reset password, check SSO/SAML, network/allowlist, lockout, MFA.",
+  "expected_output": "Steps to resolve Salesforce login issues: verify username, reset password, check SSO/SAML, network/allowlist, lockout, MFA.",
+  "metric": "contextual_recall"
+}
+
+
+Scenario 2:
+  {
+    "metric": "contextual_recall",
+    "query": "How should database migration be tested?",
+    "expected_output": "Verify record counts, data accuracy, field mappings, duplicate records, null values, and rollback functionality.",
+    "context": [
+      "Selenium supports browser automation using Java, Python, and C#.",
+      "Cross-browser testing can be performed on Chrome, Firefox, and Edge."
+    ],
+    "output": "N/A"
+  }
+
+Scenario 3:
+  {
+    "metric": "contextual_recall",
+    "query": "What should be tested in a notification system?",
+    "expected_output": "Verify notification delivery, content, recipient, timestamp, read status, and duplicate prevention.",
+    "context": [
+      "Performance testing measures system behaviour under different user loads.",
+      "JMeter can be used to generate virtual users for load testing."
+    ],
+    "output": "N/A"
+  }
+
+Scenario 4:
+  {
+    "metric": "contextual_recall",
+    "query": "How should a product-return feature be tested?",
+    "expected_output": "Verify the return period, eligible products, refund amount, pickup scheduling, return status, and inventory updates.",
+    "context": [
+      "API authentication can be implemented using OAuth access tokens.",
+      "HTTP status code 401 indicates missing or invalid authentication credentials."
+    ],
+    "output": "N/A"
+  }
+
+Scenario 5:
+  {
+    "metric": "contextual_recall",
+    "query": "What should be verified when testing an audit log?",
+    "expected_output": "Verify the user identity, performed action, timestamp, old and new values, IP address, and protection against modification.",
+    "context": [
+      "Mobile applications can be tested on Android and iOS devices.",
+      "Appium is commonly used to automate mobile application testing."
+    ],
+    "output": "N/A"
+  }
+
+Scenario 6:
+  {
+    "metric": "contextual_recall",
+    "query": "How should an appointment-booking feature be tested?",
+    "expected_output": "Verify available time slots, double-booking prevention, rescheduling, cancellation, confirmation messages, and time-zone handling.",
+    "context": [
+      "A defect report should contain a summary, severity, priority, and supporting evidence.",
+      "Screenshots and logs can help developers reproduce software defects."
+    ],
+    "output": "N/A"
+  }

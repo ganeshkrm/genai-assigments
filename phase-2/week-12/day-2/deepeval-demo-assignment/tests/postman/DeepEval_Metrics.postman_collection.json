@@ -1,0 +1,1028 @@
+{
+  "info": {
+    "_postman_id": "2edb9672-e43a-4dcc-8b56-f1e6cdf50935",
+    "name": "DeepEval_Metrics",
+    "description": "Comprehensive Postman collection for testing all DeepEval metrics with LLM-only, RAG, and single evaluation endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48163414",
+    "_collection_link": "https://go.postman.co/collection/48163414-2edb9672-e43a-4dcc-8b56-f1e6cdf50935?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "API Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Faithfulness Metric",
+      "item": [
+        {
+          "name": "Scenario 1 - Good Faithfulness (Selenium)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Response has required fields\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.evaluation).to.have.property('metric');\n    pm.expect(jsonData.evaluation).to.have.property('score');\n    pm.expect(jsonData.evaluation).to.have.property('explanation');\n});\npm.test(\"Score should be high for good faithfulness\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.evaluation.score).to.be.greaterThan(0.7);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is API Testing?\",\n  \"output\": \"API Testing validates the behavior and reliability of application programming interfaces.\",\n  \"context\": \"API Testing is a testing approach used to verify the functionality, reliability, performance, and security of APIs.\",\n  \"metric\": \"faithfulness\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 2 - Bad Faithfulness (Mismatch Context)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Score should be low for bad faithfulness\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.evaluation.score).to.be.lessThan(0.5);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"How does fund transfer work?\",\n  \"context\": [\n    \"Users must authenticate using OTP before transferring funds.\"\n  ],\n  \"output\": \"Fund transfers are completed without authentication and do not require user verification.\",\n  \"metric\": \"faithfulness\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 3 - Partial Faithfulness (Minor Addition)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Response contains evaluation details\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.evaluation).to.have.property('score');\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Generate test cases for password reset.\",\n  \"context\": [\n    \"Users can reset their password through a registered email address.\"\n  ],\n  \"output\": \"1. Verify password reset using registered email. 2. Verify reset link expiration. Password reset cannot be performed using email.\",\n  \"metric\": \"faithfulness\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 4 - Faithfulness with Hallucination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Metric should be faithfulness\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.evaluation.metric).to.equal('faithfulness');",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"What is Selenium?\",\n    \"context\": [\n        \"Selenium is a web automation framework used for testing web applications.\"\n    ],\n    \"output\": \"Selenium is a rare chemical element found in the Earth's crust and is primarily used in manufacturing solar panels.\",\n    \"metric\": \"faithfulness\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Answer Relevancy Metric",
+      "item": [
+        {
+          "name": "Scenario 1 - Good Relevancy (Order Status)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Score should be high\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.evaluation.score).to.be.greaterThan(0.6);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Where is my order?\",\n  \"output\": \"Your order is out for delivery and will arrive today.\",\n  \"metric\": \"answer_relevancy\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 2 - Poor Relevancy (UPI PIN Reset)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Score should be low for irrelevant answer\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.evaluation.score).to.be.lessThan(0.5);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"How do I reset my UPI PIN?\",\n  \"output\": \"UPI is a real-time payment system in India.\",\n  \"metric\": \"answer_relevancy\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 3 -Partial Relevancy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metric\": \"answer_relevancy\",\n  \"query\": \"What is Selenium?\",\n  \"output\": \"It is used in software testing where it automate browsers and and it automates mobile native applications in ios and android like Appium.\"\n \n}\n",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 4 - Relevancy (Dengue Symptoms)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What are symptoms of dengue?\",\n  \"output\": \"Fever, headache, joint pain, rash.\",\n  \"metric\": \"answer_relevancy\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 5 - Poor Relevancy (Leave Policy)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is my company's leave policy?\",\n  \"output\": \"Leave policies same across companies.\",\n  \"metric\": \"answer_relevancy\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 6 - Good Relevancy (Leave Policy Specific)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is my company's leave policy?\",\n  \"output\": \"You get 20 paid leaves per year as per policy.\",\n  \"metric\": \"answer_relevancy\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Context Recall Metric",
+      "item": [
+        {
+          "name": "Scenario 1 - Perfect Context Recall (Salesforce login)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Metric should be contextual_recall\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.evaluation.metric).to.equal('contextual_recall');",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metric\": \"contextual_recall\",\n  \"query\": \"Salesforce login troubleshooting Steps\",\n  \"expected_output\": \"Steps to resolve Salesforce login issues: verify username, reset password, check SSO/SAML, network/allowlist, lockout, MFA.\",\n  \"context\": [  \n    \"KB: Salesforce login error codes and fixes (invalid username/password, lockout, SSO).\",\n    \"Admin guide: Resetting user passwords and unlocking users in Salesforce.\",\n    \"Troubleshooting MFA login failures for Salesforce.\",\n    \"Network & allowlist: Salesforce trust domains, firewall/proxy, TLS/cipher requirements.\"\n  ],\n  \"output\": \"N/A\"\n}\n"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 2 - Poor Context Recall (Salesforce Login)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Score should be low for poor context recall\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.evaluation.score).to.be.lessThan(0.5);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Salesforce login troubleshooting Steps\",\n  \"context\": [\n    \"Chennai office holiday list 2025.\",\n    \"Salesforce Lightning theming and branding guide.\",\n    \"ServiceNow SSO configuration overview.\"\n  ],\n  \"output\": \"Steps to resolve Salesforce login issues: verify username, reset password, check SSO/SAML, network/allowlist, lockout, MFA.\",\n  \"expected_output\": \"Steps to resolve Salesforce login issues: verify username, reset password, check SSO/SAML, network/allowlist, lockout, MFA.\",\n  \"metric\": \"contextual_recall\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 3 - Partial Context Recall (Fund Transfer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Generate test cases for fund transfer\",\n    \"context\": [\n        \"Validate sufficient balance\",\n        \"Validate beneficiary account exists\",\n        \"Validate OTP authentication\"\n    ],\n    \"output\": \"1. Validate sufficient balance 2. Validate beneficiary account exists 3. Validate OTP authentication\",\n    \"expected_output\": \"1. Validate sufficient balance 2. Validate beneficiary account exists 3. Validate transfer limit per day 4. Handle same account transfer restriction 5. Validate OTP authentication\",\n    \"metric\": \"contextual_recall\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 4 - Partial Context Recall (Onboarding)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Summarize onboarding steps for new employees\",\n    \"context\": [\n        \"Account creation\",\n        \"Training\"\n    ],\n    \"output\": \"Account creation and Training\",\n    \"expected_output\": \"Account creation, ID verification, Training modules, HR policies\",\n    \"metric\": \"contextual_recall\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 5 - Partial Context Recall (Diabetes Symptoms)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Symptoms of Diabetes\",\n  \"context\": [\n    \"Frequent urination\",\n    \"Increased thirst\",\n    \"Fatigue\"\n  ],\n  \"expected_output\": \"1. Frequent urination 2. Increased thirst 3. Fatigue 4. Blurred vision\",\n  \"metric\": \"contextual_recall\",\n  \"output\": \"test\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Context Precision Metric",
+      "item": [
+        {
+          "name": "Scenario 1 - Good Context Precision (Account Transfer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Metric should be contextual_precision\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.evaluation.metric).to.equal('contextual_precision');",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"How to do account transfer for own account\",\n  \"context\": [\n    \"Transfer options\",\n    \"Source/Destination Account validation\"\n  ],\n  \"output\": \"User must verify source and destination accounts and use the transfer option to move funds between own accounts.\",\n  \"expected_output\": \"User must verify source and destination accounts and use the transfer option to move funds between own accounts.\",\n  \"metric\": \"contextual_precision\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 2 - Poor Context Precision (Diabetes - Irrelevant Context)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Score should be lower for imprecise context\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.evaluation.score).to.be.lessThan(0.6);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Symptoms of Diabetes\",\n  \"context\": [\"Diabetes is caused due to decrease in the secretion of insulin\", \"Diabetes can be genetical\", \"Fatigue\", \"Frequent urination\", \"Increased thirst\"],\n  \"expected_output\": \"1. Frequent urination 2. Increased thirst 3. Fatigue 4. Blurred vision\",\n  \"output\": \"1. Frequent urination 2. Increased thirst 3. Fatigue 4. Blurred vision\",\n  \"metric\": \"contextual_precision\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 3  Context Precision with Irrelevant Info",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"How to do account transfer for own account\",\n  \"context\": [\n    \"Credit card reward-point redemption\",\n    \"ATM cash-withdrawal limits\"\n  ],\n  \"output\": \"User must verify source and destination accounts and use the transfer option to move funds between own accounts.\",\n  \"expected_output\": \"User must verify source and destination accounts and use the transfer option to move funds between own accounts.\",\n  \"metric\": \"contextual_precision\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hallucination Metric",
+      "item": [
+        {
+          "name": "Scenario 1 - Hallucination Detected (Selenium)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is Selenium?\",\n  \"output\": \"Selenium is an open-source tool used for automating web browsers, and it is mainly used for mobile app testing.\",\n  \"context\": [\"Selenium is an open-source tool only used for automating web browsers applications,It supports multiple programming languages like Java, Python, and C#.\"],\n  \"metric\": \"hallucination\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 2 -Partial Hallucination",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"query\": \"What are the capabilities of Playwright?\",\r\n  \"output\": \"Playwright is an open-source browser automation framework developed by Microsoft. It supports Chromium, Firefox, and WebKit. However, it supports only JavaScript and cannot capture screenshots.\",\r\n  \"context\": [\r\n    \"Playwright is an open-source browser automation framework developed by Microsoft.\",\r\n    \"Playwright supports Chromium, Firefox, and WebKit browsers.\",\r\n    \"Playwright supports multiple programming languages, including JavaScript, TypeScript, Python, Java, and .NET.\",\r\n    \"Playwright can capture screenshots during test execution.\"\r\n  ],\r\n  \"metric\": \"hallucination\",\r\n  \"hallucination_level\": \"partial\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario 3-No Hallucination",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"query\": \"What is smoke testing?\",\r\n  \"output\": \"Smoke testing checks whether the critical features of a new software build work correctly before detailed testing begins.\",\r\n  \"context\": [\r\n    \"Smoke testing verifies the critical features of a new software build to determine whether it is stable enough for detailed testing.\"\r\n  ],\r\n  \"metric\": \"hallucination\",\r\n  \"hallucination_level\": \"zero\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/eval-only",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "eval-only"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "groq_model",
+      "value": "openai/gpt-oss-120b"
+    },
+    {
+      "key": "temperature",
+      "value": "0.7"
+    }
+  ]
+}
