@@ -36,7 +36,7 @@ Postman collection. Day 2 covers a no-code Playwright run against the Leaftaps C
 
 ---
 
-## Phase 2 - Agents, RAG and production patterns (weeks 5-12)
+## Phase 2 - Agents, RAG and production patterns (weeks 5-13)
 
 **Week 5 - n8n Document QA agent**
 An n8n workflow that reads a PDF from disk, extracts its text and answers
@@ -83,3 +83,16 @@ service that scores generated answers across direct, LLM and RAG evaluation flow
 Adds safety metrics - bias, toxicity and PII leakage (all lower-is-better, with
 leakage inverted from DeepEval's privacy-preservation score) - alongside
 conversation completeness, plus per-action request logging and Swagger API docs.
+
+**Week 13 - Moderation guardrails, JIRA ingestion and LangChain memory**
+`rag-mongo-deepEvamoderation-langchain-jira` extends the RAG + DeepEval app with
+four additive phases. A TypeScript Moderation Guardrail Gateway runs as a fourth
+service and screens every prompt and generated response fail-closed - no
+ALLOW/WARN/MASK decision means no LLM call - with detectors for PII, secrets,
+confidential content, prompt injection, jailbreak and content safety, plus
+normalization, a severity-based decision engine, masking, token auth and RBAC,
+RAG groundedness and tool-authorization checks, output schema validation, a
+review queue and an audit trail. On top of that: JIRA project and story browsing
+with embedded ingestion into the user-stories collection, persistent
+conversation memory through LangChain and MongoDB, and an interactive Swagger
+reference over the whole backend.
