@@ -1,0 +1,1 @@
+{"timestamp":"16-Dec-2026 23:20:03.401 +05:30","action":"rerank-search","method":"POST","path":"/api/search/rerank","status":"success","latencyMs":5855,"request":{"query":"Generate one login test case","limit":10},"response":{"httpStatus":200,"resultCount":10,"tokens":5,"cost":1.0000000000000001e-7,"success":true}}

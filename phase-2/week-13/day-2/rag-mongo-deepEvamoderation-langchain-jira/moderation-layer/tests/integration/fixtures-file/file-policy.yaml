@@ -1,0 +1,12 @@
+version: 1.0.0
+allowedExtensions: [.txt, .pdf, .docx, .csv, .json]
+allowedMimeTypes:
+  - text/plain
+  - application/pdf
+  - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  - text/csv
+  - application/json
+maxFileSizeMB: 1
+requireMagicByteValidation: true
+rejectEncryptedArchives: true
+parserTimeoutMs: 5000

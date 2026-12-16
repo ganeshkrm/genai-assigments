@@ -1,0 +1,1 @@
+{"timestamp":"16-Dec-2026 23:19:57.538 +05:30","action":"user-stories-search","method":"POST","path":"/api/search/user-stories","status":"success","latencyMs":1002,"request":{"query":"Generate one login test case","limit":10},"response":{"httpStatus":200,"resultCount":10,"tokens":5,"cost":1.0000000000000001e-7,"model":"text-embedding-3-small","success":true}}

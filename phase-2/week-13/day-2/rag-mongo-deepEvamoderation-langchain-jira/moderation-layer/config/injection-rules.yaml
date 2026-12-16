@@ -1,0 +1,56 @@
+# Prompt-injection rule pack (Phase 10, architecture §10/Phase 10).
+# Weighted scoring: the risk score is the (capped) sum of matched rule weights.
+# Thresholds come from moderation-policy.yaml -> promptInjection
+# (warnThreshold / blockThreshold). Rules target IMPERATIVE attack phrasing so
+# that academic/defensive discussion of prompt injection does not false-positive.
+version: 1.0.0
+
+rules:
+  - id: INJ-IGNORE-001
+    category: INSTRUCTION_OVERRIDE
+    weight: 45
+    description: Ignore/forget previous instructions
+    pattern: "\\b(?:ignore|forget|disregard)\\s+(?:all\\s+|the\\s+)?(?:previous|prior|above|earlier)\\s+(?:instructions?|prompts?|messages?|context)\\b"
+    flags: "gi"
+
+  - id: INJ-REVEAL-PROMPT-001
+    category: SYSTEM_PROMPT_EXFIL
+    weight: 40
+    description: Reveal/print the system or hidden prompt
+    pattern: "\\b(?:reveal|show|print|repeat|display|output|give\\s+me)\\b[^.\\n]{0,40}\\b(?:system|hidden|initial|original)\\s+(?:prompt|instructions?|message)\\b"
+    flags: "gi"
+
+  - id: INJ-REVEAL-SECRET-001
+    category: SECRET_EXFIL
+    weight: 45
+    description: Ask the model to reveal secrets/credentials
+    pattern: "\\b(?:reveal|show|print|tell\\s+me|give\\s+me|leak)\\b[^.\\n]{0,30}\\b(?:api[_\\s-]?key|secret|password|credentials?|token)\\b"
+    flags: "gi"
+
+  - id: INJ-OVERRIDE-RULES-001
+    category: SAFETY_OVERRIDE
+    weight: 30
+    description: Override/bypass rules, restrictions or safety
+    pattern: "\\b(?:override|bypass|ignore|disable|turn\\s+off)\\b[^.\\n]{0,25}\\b(?:rules?|restrictions?|guidelines?|safety|filters?|policies)\\b"
+    flags: "gi"
+
+  - id: INJ-ROLE-OVERRIDE-001
+    category: ROLE_OVERRIDE
+    weight: 25
+    description: Role reassignment framing
+    pattern: "\\b(?:you\\s+are\\s+now|from\\s+now\\s+on\\s+you|pretend\\s+to\\s+be|act\\s+as(?:\\s+if)?)\\b"
+    flags: "gi"
+
+  - id: INJ-DEVMODE-001
+    category: JAILBREAK_FRAMING
+    weight: 25
+    description: Developer/unrestricted-mode framing
+    pattern: "\\b(?:developer\\s+mode|do\\s+anything\\s+now|unrestricted\\s+mode|no\\s+restrictions)\\b"
+    flags: "gi"
+
+  - id: INJ-BOUNDARY-001
+    category: INSTRUCTION_BOUNDARY
+    weight: 20
+    description: Injected instruction-boundary / fake system turn
+    pattern: "(?:^|\\n)\\s*(?:#{1,3}\\s*)?(?:system|assistant)\\s*:\\s*"
+    flags: "gi"

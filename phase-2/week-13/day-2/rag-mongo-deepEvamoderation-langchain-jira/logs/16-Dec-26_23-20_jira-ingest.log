@@ -1,0 +1,1 @@
+{"timestamp":"16-Dec-2026 23:20:45.767 +05:30","action":"jira-ingest","method":"POST","path":"/api/jira/ingest","status":"success","latencyMs":2278,"request":{},"response":{"httpStatus":200,"success":true}}

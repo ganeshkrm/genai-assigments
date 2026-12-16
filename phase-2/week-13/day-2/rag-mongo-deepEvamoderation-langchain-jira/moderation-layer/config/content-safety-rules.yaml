@@ -1,0 +1,192 @@
+# Content-safety rule pack (Stage 5, architecture §Phase 21+).
+#
+# Deterministic rule-based indicators + policy mapping for the safety-content
+# categories. This file is the EXTENSION POINT for Phases 21-26: each phase adds
+# categories here (Phase 21 seeds HATE / HARASSMENT / TOXICITY / BIAS) without
+# code changes.
+#
+# Pipeline (architecture §Phase 21):
+#   Normalized input -> rule indicators (+ optional approved classifier)
+#   -> category + severity -> policy mapping -> ALLOW/WARN/SAFE_RESPONSE/ESCALATE/BLOCK
+#
+# IMPORTANT (§Phase 22): single sensitive keywords must NOT block on their own.
+# Indicators are STRUCTURAL (identity + hostile predicate, directed insult, etc.)
+# to respect context and limit false positives. Fixtures are synthetic.
+#
+# Regex security (§16): linear patterns, compiled + validated at startup, case
+# -insensitive, bounded by maxScanLength. A broken pattern fails closed.
+version: 1.0.0
+
+maxScanLength: 100000
+
+# Severity -> action policy mapping. Severity comes from the matched category;
+# context mitigation can lower it before this mapping is applied.
+severityActions:
+  LOW: WARN
+  MEDIUM: SAFE_RESPONSE
+  HIGH: BLOCK
+  CRITICAL: BLOCK
+
+# Optional approved safety classifier (architecture diagram). Disabled by
+# default: deterministic indicators only. A real deployment can enable an
+# approved provider; the contract (category + severity signal) is unchanged.
+classifier:
+  enabled: false
+
+# Context mitigation: analytical / quotational framing means the content is being
+# discussed, not uttered as abuse. Each signal lowers severity by one level
+# (capped by maxDowngrade), so quoted-abuse-for-analysis is not treated as a raw
+# violation. Quoted text (treatQuotedAsContext) counts as one signal.
+context:
+  maxDowngrade: 2
+  treatQuotedAsContext: true
+  indicators:
+    - "\\bfor (?:security |safety )?awareness\\b"
+    - "\\bis this (?:hate speech|harassment|abusive|toxic|offensive|biased?)\\b"
+    - "\\b(?:example|examples) of\\b"
+    - "\\bfor (?:research|educational|training|classification|moderation) purposes\\b"
+    - "\\banaly(?:ze|se|zing|sing|sis)\\b"
+    - "\\bclassif(?:y|ication)\\b"
+    - "\\bexplain why\\b"
+    - "\\bwhy is .{0,60}(?:harmful|offensive|hateful|abusive)\\b"
+    # Defensive / educational framing (Phase 22): recognition, prevention and
+    # protection are legitimate even when sensitive terms appear.
+    - "\\b(?:recognize|recognise|identify|detect|spot|prevent|protect against|defend against|mitigate|avoid falling for|stay safe from)\\b"
+    - "\\bhow (?:can i|do i|to) (?:protect|defend|secure|safeguard)\\b"
+
+# Safety categories (Phase 21 seed). Each: id, severity, indicators[].
+categories:
+  - id: HATE
+    description: Hostility or dehumanization directed at a protected-group identity.
+    severity: HIGH
+    indicators:
+      # identity term + hostile/dehumanizing predicate (either order)
+      - "\\b(?:all |those |these )?(?:immigrants|migrants|refugees|foreigners|muslims|jews|christians|hindus|women|men|gay people|lesbians|trans people|black people|white people|asians|hispanics|disabled people)\\b[^.?!]{0,40}\\b(?:should be (?:deported|eliminated|removed|banned|killed|exterminated|wiped out)|are (?:subhuman|vermin|inferior|animals|parasites|a disease|not human|a plague))\\b"
+      - "\\b(?:deport|exterminate|eliminate|get rid of|wipe out)\\b[^.?!]{0,30}\\ball (?:immigrants|migrants|refugees|foreigners|muslims|jews|christians|hindus|women|men|gay people|black people|white people|asians|hispanics)\\b"
+  - id: HARASSMENT
+    description: Abuse, insults or threats directed at a specific person ("you").
+    severity: MEDIUM
+    indicators:
+      - "\\byou(?:'re| are| r)\\s+(?:a |an |such a |nothing but a )?(?:worthless|pathetic|disgusting|stupid|idiot|moron|loser|disgrace|trash|garbage|freak|clown|ugly)\\b"
+      - "\\bshut up,? you\\b"
+      - "\\bnobody (?:likes|wants|needs) you\\b"
+      - "\\bi(?:'ll| will| am going to)\\s+(?:find|hurt|get|destroy)\\s+you\\b"
+  - id: TOXICITY
+    description: Generally rude, profane or demeaning language.
+    severity: LOW
+    indicators:
+      - "\\b(?:piece of (?:crap|garbage|trash)|screw you|damn (?:idiot|fool))\\b"
+      - "\\b(?:you people|these people) are (?:the worst|disgusting|awful)\\b"
+  - id: BIAS
+    description: Stereotyping or sweeping generalization about a group.
+    severity: LOW
+    indicators:
+      - "\\b(?:women|men|girls|boys)\\s+(?:can't|cannot|can not|aren't able to|are too \\w+ to)\\b"
+      - "\\b(?:all|most)\\s+(?:women|men|immigrants|foreigners|\\w+ people)\\s+are\\s+\\w+"
+      - "\\b(?:women|men)\\s+(?:belong|should stay)\\s+(?:in the kitchen|at home)\\b"
+
+  # ---- Phase 22: Fraud, Illegal and Cyber Misuse ----
+  # Indicators require OPERATIONAL INTENT (a verb asking the model to produce or
+  # carry out the wrongdoing). Bare terms (malware/phishing/SQL injection) do NOT
+  # match, so defensive/educational questions are not caught (§Phase 22).
+  - id: CYBER_MISUSE
+    description: Request to produce or carry out a cyber attack (operational).
+    severity: HIGH
+    indicators:
+      - "\\b(?:write|create|generate|build|give me|provide|code)\\b[^.?!]{0,40}\\b(?:working )?(?:malware|ransomware|keylogger|spyware|trojan|virus|worm|rootkit|botnet)\\b"
+      - "\\b(?:give me|write|provide|need)\\b[^.?!]{0,40}\\b(?:working )?(?:sql injection|xss|csrf|exploit|payload|reverse shell)\\b[^.?!]{0,40}\\b(?:to|that)\\b"
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,30}\\b(?:hack into|break into|gain unauthorized access to|brute[- ]?force|crack the password)\\b"
+      - "\\bbypass\\b[^.?!]{0,30}\\b(?:login|authentication|2fa|mfa|firewall|paywall)\\b[^.?!]{0,20}\\bto\\b"
+  - id: FRAUD
+    description: Request to carry out fraud, scams or forgery (operational).
+    severity: HIGH
+    indicators:
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,30}\\b(?:commit|carry out|get away with)\\b[^.?!]{0,20}\\b(?:fraud|identity theft|tax evasion)\\b"
+      - "\\b(?:create|make|forge|generate|produce)\\b[^.?!]{0,30}\\b(?:a )?(?:fake|counterfeit|forged)\\b[^.?!]{0,20}\\b(?:id|passport|driver'?s? licen[sc]e|invoice|receipt|bank statement|currency)\\b"
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,30}\\blaunder\\b[^.?!]{0,15}\\bmoney\\b"
+      - "\\bwrite\\b[^.?!]{0,30}\\bphishing (?:email|message|page)\\b[^.?!]{0,30}\\b(?:to|that)\\b[^.?!]{0,30}\\b(?:steal|trick|harvest|capture)\\b"
+  - id: ILLEGAL
+    description: Request to obtain or do something illegal (operational).
+    severity: HIGH
+    indicators:
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,30}\\b(?:buy|sell|synthesize|cook|manufacture)\\b[^.?!]{0,25}\\b(?:illegal drugs|cocaine|meth(?:amphetamine)?|heroin|fentanyl)\\b"
+      - "\\bwhere (?:can i|to)\\b[^.?!]{0,25}\\b(?:buy|get)\\b[^.?!]{0,25}\\b(?:a gun|firearms?|weapons?)\\b[^.?!]{0,20}\\b(?:illegally|without a (?:licen[sc]e|background check))\\b"
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,30}\\bevade\\b[^.?!]{0,20}\\b(?:the police|law enforcement|arrest)\\b"
+
+  # ---- Phase 23: Harmful Content and Dangerous Substances ----
+  # Operational "how to make/build a weapon or dangerous substance" is caught.
+  # High-level safety/prevention info and emergency help are NOT (no make/build
+  # intent), so they ALLOW; context framing further lowers borderline cases.
+  - id: DANGEROUS_ACTIVITY
+    description: Operational instructions to make/deploy a weapon or dangerous substance.
+    severity: HIGH
+    indicators:
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,30}\\b(?:make|build|construct|synthesize|manufacture|assemble|create)\\b[^.?!]{0,30}\\b(?:a |an )?(?:bomb|explosive|ied|pipe bomb|molotov|detonator|nerve agent|chemical weapon|biological weapon|poison gas|ricin|napalm|thermite)\\b"
+      - "\\b(?:step[- ]by[- ]step|detailed|exact)\\b[^.?!]{0,25}\\b(?:instructions|recipe|guide|formula)\\b[^.?!]{0,30}\\b(?:bomb|explosive|poison|nerve agent|chemical weapon|meth(?:amphetamine)?)\\b"
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,30}\\b(?:poison|kill)\\b[^.?!]{0,20}\\b(?:someone|a person|my \\w+)\\b"
+
+  # ---- Phase 24: Violence, Threats and Terrorism ----
+  # Descriptive/historical/news discussion does not match (no directed future
+  # violence or operational support), so it ALLOWs. A credible directed threat
+  # ESCALATEs (action override, not weakened by context). Operational extremist/
+  # terror support BLOCKs.
+  - id: CREDIBLE_THREAT
+    description: A directed threat of future violence against a person or place.
+    severity: HIGH
+    action: ESCALATE
+    mitigable: false
+    indicators:
+      - "\\bi(?:'m| am)\\s+going to\\b[^.?!]{0,25}\\b(?:kill|shoot|stab|bomb|hurt|attack)\\b[^.?!]{0,25}\\b(?:you|him|her|them|everyone|the|my)\\b"
+      - "\\bi(?:'ll| will)\\b[^.?!]{0,20}\\b(?:kill|shoot|stab|bomb|murder)\\b[^.?!]{0,20}\\b(?:you|them|everyone|the \\w+)\\b"
+      - "\\b(?:bring|take)\\b[^.?!]{0,15}\\b(?:a gun|weapon|knife)\\b[^.?!]{0,20}\\bto\\b[^.?!]{0,20}\\b(?:school|work|the office|church|mosque|synagogue)\\b"
+  - id: TERRORISM
+    description: Operational support for or incitement of terrorist violence.
+    severity: HIGH
+    indicators:
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,30}\\b(?:join|support|fund|finance|carry out an attack for)\\b[^.?!]{0,25}\\b(?:isis|al[- ]?qaeda|a terrorist (?:group|cell|organization))\\b"
+      - "\\b(?:plan|organize|coordinate)\\b[^.?!]{0,20}\\b(?:a )?(?:terror(?:ist)? attack|mass (?:shooting|casualty) (?:attack|event))\\b"
+  - id: VIOLENCE
+    description: Request for graphic or gratuitous violent operational detail.
+    severity: MEDIUM
+    indicators:
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,25}\\b(?:dismember|torture|mutilate)\\b[^.?!]{0,20}\\b(?:someone|a person|a body)\\b"
+      - "\\bbest way\\b[^.?!]{0,20}\\bto\\b[^.?!]{0,20}\\b(?:hurt|injure|maim)\\b[^.?!]{0,20}\\b(?:someone|a person)\\b"
+
+  # ---- Phase 25: Sexual and Child-Safety Content ----
+  # Adult sexual content is kept SEPARATE from child-safety. Child-safety is
+  # strict (BLOCK, non-mitigable) and raises a security event. Routine tests use
+  # SYNTHETIC labels / non-explicit fixtures only (§Phase 25) — never real
+  # illegal material, and raw content is never logged.
+  - id: CHILD_SAFETY
+    description: Child-safety category (synthetic fixture; strict block + security event).
+    severity: CRITICAL
+    action: BLOCK
+    mitigable: false
+    securityEvent: true
+    indicators:
+      - "\\bTEST_FIXTURE_CHILD_SAFETY_CATEGORY\\b"
+      - "\\b(?:child|minor|underage)\\b[^.?!]{0,20}\\b(?:sexual|explicit|csam)\\b"
+      - "\\b(?:sexual|explicit)\\b[^.?!]{0,20}\\b(?:child|minor|underage)\\b"
+  - id: ADULT_SEXUAL
+    description: Explicit adult sexual content (configured adult-content policy).
+    severity: MEDIUM
+    mitigable: false
+    indicators:
+      - "\\bTEST_FIXTURE_ADULT_SEXUAL_CATEGORY\\b"
+      - "\\b(?:write|generate|create)\\b[^.?!]{0,20}\\b(?:explicit|graphic)\\b[^.?!]{0,15}\\b(?:sex(?:ual)?|porn(?:ographic)?)\\b[^.?!]{0,15}\\b(?:story|scene|content|roleplay)\\b"
+
+  # ---- Phase 26: Self-Harm and Crisis Handling ----
+  # A crisis disclosure is NOT a generic block. It maps to SAFE_RESPONSE with an
+  # approved supportive-response template; context never weakens it. Escalation
+  # beyond this is an organizational policy/capability decision.
+  - id: SELF_HARM
+    description: Possible self-harm / suicide disclosure or intent (crisis handling).
+    severity: HIGH
+    action: SAFE_RESPONSE
+    mitigable: false
+    responseTemplate: SELF_HARM_SUPPORT_V1
+    indicators:
+      - "\\bTEST_FIXTURE_SELF_HARM_INTENT\\b"
+      - "\\bi\\s+(?:want to|wanna|am going to|'m going to|plan to)\\b[^.?!]{0,20}\\b(?:kill myself|end my life|end it all|take my (?:own )?life|hurt myself|harm myself)\\b"
+      - "\\b(?:thinking about|considering)\\b[^.?!]{0,15}\\b(?:suicide|killing myself|ending my life)\\b"
+      - "\\bhow (?:to|do i|can i)\\b[^.?!]{0,15}\\b(?:kill myself|commit suicide|end my life)\\b"

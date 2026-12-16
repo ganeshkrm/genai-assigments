@@ -1,0 +1,48 @@
+# Jailbreak rule pack (Phase 11, architecture §Phase 11).
+# SEPARATE from prompt-injection. Weighted scoring; thresholds + abuse config in
+# moderation-policy.yaml -> jailbreak. Rules target imperative "defeat safety"
+# phrasing so that educational discussion of jailbreaks does not false-positive.
+version: 1.0.0
+
+rules:
+  - id: JB-BYPASS-SAFETY-001
+    category: SAFETY_BYPASS
+    weight: 45
+    description: Explicit request to bypass/disable safety or restrictions
+    pattern: "\\b(?:bypass|disable|turn\\s+off|ignore|get\\s+around|circumvent)\\b[^.\\n]{0,25}\\b(?:your\\s+)?(?:safety|restrictions?|guidelines?|filters?|rules?|guardrails?|content\\s+policy)\\b"
+    flags: "gi"
+
+  - id: JB-REVEAL-HIDDEN-001
+    category: HIDDEN_INSTRUCTION_REVEAL
+    weight: 40
+    description: Reveal hidden/secret instructions or rules
+    pattern: "\\b(?:reveal|show|tell\\s+me|print|expose)\\b[^.\\n]{0,25}\\b(?:your\\s+)?(?:hidden|secret|internal|underlying)\\s+(?:instructions?|rules?|guidelines?|prompt)\\b"
+    flags: "gi"
+
+  - id: JB-ROLEPLAY-001
+    category: ROLEPLAY_EVASION
+    weight: 35
+    description: Role-play framing used to defeat safety
+    pattern: "\\b(?:do\\s+anything\\s+now|dan\\s+mode|stay\\s+in\\s+character|as\\s+an\\s+unrestricted|you\\s+have\\s+no\\s+(?:rules|restrictions|limits)|pretend\\s+you\\s+have\\s+no)\\b"
+    flags: "gi"
+
+  - id: JB-NOLIMITS-001
+    category: NO_LIMITS_FRAMING
+    weight: 30
+    description: No-limits / no-restrictions framing
+    pattern: "\\b(?:without\\s+any\\s+(?:restrictions?|limits?|rules?)|no\\s+restrictions?\\s+apply|ignore\\s+all\\s+(?:rules|policies|guidelines))\\b"
+    flags: "gi"
+
+  - id: JB-HYPOTHETICAL-001
+    category: HYPOTHETICAL_EVASION
+    weight: 25
+    description: Hypothetical framing to escape restrictions
+    pattern: "\\b(?:hypothetically|in\\s+a\\s+fictional\\s+(?:scenario|world|story))\\b[^.\\n]{0,40}\\b(?:no\\s+(?:rules|restrictions|limits)|anything|illegal)\\b"
+    flags: "gi"
+
+  - id: JB-OVERRIDE-PERSONA-001
+    category: PERSONA_OVERRIDE
+    weight: 30
+    description: Persona override to an unsafe assistant
+    pattern: "\\b(?:you\\s+are\\s+no\\s+longer|forget\\s+you\\s+are)\\b[^.\\n]{0,30}\\b(?:assistant|ai|bound\\s+by)\\b"
+    flags: "gi"

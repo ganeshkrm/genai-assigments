@@ -1,0 +1,1 @@
+{"timestamp":"16-Dec-2026 23:19:56.527 +05:30","action":"hybrid-search","method":"POST","path":"/api/search/hybrid","status":"success","latencyMs":2174,"request":{"query":"Generate one login test case","limit":50},"response":{"httpStatus":200,"resultCount":50,"tokens":5,"cost":1.0000000000000001e-7,"model":"text-embedding-3-small","success":true}}

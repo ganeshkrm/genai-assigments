@@ -1,0 +1,22 @@
+# File upload policy (Phase 07, architecture §12).
+# Externalized, version-controlled (principle #5).
+version: 1.0.0
+
+allowedExtensions:
+  - .txt
+  - .pdf
+  - .docx
+  - .csv
+  - .json
+
+allowedMimeTypes:
+  - text/plain
+  - application/pdf
+  - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  - text/csv
+  - application/json
+
+maxFileSizeMB: 10
+requireMagicByteValidation: true
+rejectEncryptedArchives: true
+parserTimeoutMs: 5000

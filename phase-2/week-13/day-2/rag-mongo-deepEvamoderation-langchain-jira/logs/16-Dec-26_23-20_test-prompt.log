@@ -1,0 +1,1 @@
+{"timestamp":"16-Dec-2026 23:20:57.169 +05:30","action":"test-prompt","method":"POST","path":"/api/test-prompt","status":"success","latencyMs":7833,"request":{},"response":{"httpStatus":200,"tokens":{"prompt":12,"completion":500,"total":512},"cost":{"input":"0.000001","output":"0.000050","total":"0.000041"},"provider":"openai","model":"gpt-4o-mini","success":true}}

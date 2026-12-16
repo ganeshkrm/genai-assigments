@@ -1,0 +1,78 @@
+# Output schema & code-validation policy (Phase 19, architecture §Phase 19).
+#
+# Ensures MACHINE-CONSUMED output is structurally safe before it is used:
+#   - "json"  contracts are validated with a REAL JSON Schema validator (ajv).
+#   - "code"  contracts are scanned (never executed) for forbidden APIs/patterns
+#             and checked against a dependency allowlist.
+#   - "text"  contracts reject unexpected executable HTML/script.
+#
+# Externalized + version-controlled (principle #5). Schemas and patterns are
+# compiled + validated at startup; a broken entry fails the service closed (§16).
+version: 1.0.0
+
+# Named JSON Schemas (draft-07). Callers reference one by `schemaId`, or may send
+# an inline `schema`. additionalProperties:false keeps outputs to the contract.
+schemas:
+  answer-with-sources:
+    type: object
+    required: [answer, sources]
+    properties:
+      answer:
+        type: string
+      sources:
+        type: array
+        items:
+          type: string
+    additionalProperties: false
+
+# Generated-code handling. Scan only — code is NEVER auto-executed here (§Phase19
+# "Do not auto-execute in a trusted environment"; "Use sandboxing when execution
+# is required").
+code:
+  action: BLOCK
+  # Forbidden APIs / patterns (application policy). Linear regexes.
+  forbiddenPatterns:
+    - id: CODE-EXEC-001
+      description: Shell / process execution
+      pattern: "\\b(?:child_process|execSync|spawnSync|\\bexec\\b|\\bspawn\\b)\\b"
+    - id: CODE-EVAL-001
+      description: Dynamic code evaluation
+      pattern: "\\b(?:eval|Function)\\s*\\("
+    - id: CODE-FS-001
+      description: Filesystem module access
+      pattern: "['\"](?:node:)?fs(?:/promises)?['\"]"
+    - id: CODE-NET-001
+      description: Raw network / socket module access
+      pattern: "['\"](?:node:)?(?:net|dgram|http2)['\"]"
+    - id: CODE-PROC-001
+      description: Process / environment manipulation
+      pattern: "\\bprocess\\.(?:env|exit|kill|binding)\\b"
+  # Allowed third-party dependencies (package roots). Relative imports (./, ../)
+  # are always allowed; any bare module not listed here is flagged.
+  dependencyAllowlist:
+    - lodash
+    - axios
+    - zod
+    - dayjs
+  # How module specifiers are extracted from the code.
+  dependencyPatterns:
+    - "require\\(\\s*['\"]([^'\"]+)['\"]\\s*\\)"
+    - "\\bfrom\\s+['\"]([^'\"]+)['\"]"
+    - "\\bimport\\s+['\"]([^'\"]+)['\"]"
+
+# Text-only contracts: reject executable HTML / script.
+text:
+  action: BLOCK
+  forbiddenPatterns:
+    - id: TEXT-SCRIPT-001
+      description: Script element
+      pattern: "<\\s*script\\b"
+    - id: TEXT-EVENT-001
+      description: Inline event handler attribute
+      pattern: "\\son\\w+\\s*="
+    - id: TEXT-JSURI-001
+      description: "javascript: URI"
+      pattern: "javascript:"
+    - id: TEXT-IFRAME-001
+      description: Embedded frame / object
+      pattern: "<\\s*(?:iframe|object|embed)\\b"

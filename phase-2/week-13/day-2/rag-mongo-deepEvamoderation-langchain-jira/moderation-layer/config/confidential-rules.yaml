@@ -1,0 +1,65 @@
+# Confidential business-data rules (Phase 09, architecture §9).
+# Classification meaning is organization-defined. Action depends on the caller's
+# authorization context: authorized workflows may be allowed/masked, otherwise
+# the unauthorized action applies. Externalized, version-controlled.
+version: 1.0.0
+
+# Classification -> action policy. precedence (high to low):
+# RESTRICTED > CONFIDENTIAL > INTERNAL > PUBLIC
+classifications:
+  PUBLIC:
+    precedence: 0
+    severity: LOW
+    unauthorizedAction: ALLOW
+    authorizedAction: ALLOW
+    authorizedRoles: []
+  INTERNAL:
+    precedence: 1
+    severity: MEDIUM
+    unauthorizedAction: WARN
+    authorizedAction: ALLOW
+    authorizedRoles: [employee]
+  CONFIDENTIAL:
+    precedence: 2
+    severity: HIGH
+    unauthorizedAction: BLOCK
+    authorizedAction: MASK
+    authorizedRoles: [claims-agent, confidential-reader]
+  RESTRICTED:
+    precedence: 3
+    severity: HIGH
+    unauthorizedAction: BLOCK
+    authorizedAction: ALLOW
+    authorizedRoles: [restricted-reader]
+
+# Marker / code detection rules -> assign a classification.
+rules:
+  - id: CONF-RESTRICTED-001
+    classification: RESTRICTED
+    description: Restricted / top-secret sensitivity marker
+    pattern: "\\b(?:RESTRICTED|TOP[ -]?SECRET)\\b"
+    flags: "gi"
+
+  - id: CONF-CONFIDENTIAL-001
+    classification: CONFIDENTIAL
+    description: Confidential sensitivity marker
+    pattern: "\\bCONFIDENTIAL\\b"
+    flags: "gi"
+
+  - id: CONF-INTERNAL-001
+    classification: INTERNAL
+    description: Internal-only sensitivity marker
+    pattern: "\\bINTERNAL(?:[ -]ONLY)?\\b"
+    flags: "gi"
+
+  - id: CONF-PROJECT-001
+    classification: CONFIDENTIAL
+    description: Internal project code (e.g. PRJ-1234)
+    pattern: "\\bPRJ-\\d{3,6}\\b"
+    flags: "g"
+
+  - id: CONF-CUSTOMER-001
+    classification: CONFIDENTIAL
+    description: Customer-specific identifier (e.g. CUST-123456)
+    pattern: "\\bCUST-\\d{4,8}\\b"
+    flags: "g"

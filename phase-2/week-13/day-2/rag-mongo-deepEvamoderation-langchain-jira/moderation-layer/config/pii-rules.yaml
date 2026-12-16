@@ -1,0 +1,50 @@
+# PII detection + masking rule pack (Phase 08, architecture §10).
+# Action is per-category (PII is NOT automatically BLOCK). Externalized config.
+# Order matters for mask-overlap resolution: more specific/structured IDs first.
+version: 1.0.0
+
+rules:
+  - id: PII-CARD-001
+    category: PAYMENT_CARD
+    severity: HIGH
+    action: BLOCK
+    replacement: "<CARD_MASKED>"
+    # 13–19 digits, optionally grouped by space/dash; Luhn-validated.
+    pattern: "\\b(?:\\d[ -]?){12,18}\\d\\b"
+    flags: "g"
+    luhn: true
+
+  - id: PII-GOVID-SSN-001
+    category: GOVERNMENT_ID
+    severity: HIGH
+    action: BLOCK
+    replacement: "<ID_MASKED>"
+    # US SSN style: 3-2-4 separated by space or dash (separator required to cut FPs).
+    pattern: "\\b\\d{3}[- ]\\d{2}[- ]\\d{4}\\b"
+    flags: "g"
+
+  - id: PII-GOVID-AADHAAR-001
+    category: GOVERNMENT_ID
+    severity: HIGH
+    action: BLOCK
+    replacement: "<ID_MASKED>"
+    # India Aadhaar style: 4-4-4 separated by space or dash.
+    pattern: "\\b\\d{4}[- ]\\d{4}[- ]\\d{4}\\b"
+    flags: "g"
+
+  - id: PII-EMAIL-001
+    category: EMAIL_ADDRESS
+    severity: MEDIUM
+    action: MASK
+    replacement: "<EMAIL_MASKED>"
+    pattern: "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"
+    flags: "gi"
+
+  - id: PII-PHONE-001
+    category: PHONE_NUMBER
+    severity: MEDIUM
+    action: MASK
+    replacement: "<PHONE_MASKED>"
+    # Typical 10-digit numbers with optional country code and separators.
+    pattern: "(?:\\+?\\d{1,3}[\\s.-]?)?(?:\\(\\d{3}\\)|\\d{3})[\\s.-]\\d{3}[\\s.-]\\d{4}\\b"
+    flags: "g"

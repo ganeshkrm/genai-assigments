@@ -1,0 +1,24 @@
+# Rate / payload / token / timeout limits (Phase 06).
+# Externalized, version-controlled (principle #5, §Phase 06 "Do not hard-code
+# token limits inside detector logic. Keep them in versioned configuration.").
+version: 1.0.0
+
+# --- Token limits (oversized model-request protection) ---
+maxInputTokens: 20000
+# Tokenizer adapter: deterministic approximation, swappable for a real
+# target-LLM tokenizer in production.
+tokenizer: heuristic-v1
+charsPerToken: 4
+# At exactly maxInputTokens: inclusive => still valid (<=).
+boundaryInclusive: true
+
+# --- Payload byte limit (request body) ---
+maxRequestBytes: 1048576 # 1 MiB
+
+# --- Per-client / application rate limit ---
+rateLimit:
+  windowMs: 60000
+  maxRequests: 100
+
+# --- Timeout budget per request ---
+timeoutBudgetMs: 5000

@@ -1,0 +1,41 @@
+# Tool / agent action policy (Phase 16, architecture §13 + §Phase 16).
+# "Never execute a tool just because the LLM requested it." The LLM cannot change
+# these permissions — they are enforced server-side from this versioned file.
+version: 1.0.0
+
+# Risk at or above this level forces human approval even if approvalRequired is
+# false on the tool. Ordering: LOW < MEDIUM < HIGH < CRITICAL.
+riskApprovalThreshold: HIGH
+
+tools:
+  knowledgeBase:
+    allowedRoles: [user, support-agent, admin]
+    allowedOperations: [search, read]
+    risk: LOW
+    approvalRequired: false
+    reversible: true
+
+  email:
+    allowedRoles: [support-agent, admin]
+    allowedOperations: [send]
+    risk: MEDIUM
+    approvalRequired: false
+    reversible: true
+    requiredParameters: [recipient, templateId]
+    allowedRecipientDomains: [example.com]
+
+  customer:
+    allowedRoles: [admin]
+    allowedOperations: [read, delete]
+    risk: HIGH
+    approvalRequired: true
+    reversible: false
+    requiredParameters: [customerId]
+
+  deployment:
+    allowedRoles: [release-manager]
+    allowedOperations: [deploy]
+    risk: CRITICAL
+    approvalRequired: true
+    reversible: false
+    requiredParameters: [service, version]

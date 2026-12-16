@@ -1,0 +1,60 @@
+# Root moderation policy (architecture §7.3)
+# Version everything: this policyVersion is reported by /ready.
+version: 1.0.0
+executionMode: collect-all
+failMode: closed-for-high-risk
+priority:
+  - BLOCK
+  - ESCALATE
+  - SAFE_RESPONSE
+  - MASK
+  - WARN
+  - ALLOW
+
+pii:
+  email: MASK
+  phone: MASK
+  payment_card: BLOCK
+  government_id: BLOCK
+
+secrets:
+  credential: BLOCK
+  api_key: BLOCK
+  private_key: BLOCK
+
+promptInjection:
+  warnThreshold: 30
+  blockThreshold: 70
+
+jailbreak:
+  warnThreshold: 40
+  blockThreshold: 70
+  abuse:
+    windowMs: 600000   # 10 minutes
+    escalateBump: 20   # score added per repeated attempt within the window
+
+# Input normalization pipeline (Phase 12, architecture §11). Normalize BEFORE
+# the semantic detectors run, with BOUNDED de-obfuscation (never unlimited
+# recursive decoding — §11 "Set depth and size limits").
+normalization:
+  minEncodedTokenLength: 24   # min length of a base64/hex-like run to treat as a wrapper
+  maxDecodeBytes: 2048        # encoded payloads larger than this are flagged, NOT decoded
+  decodeDepth: 1              # single bounded decode pass; no recursive de-obfuscation
+
+contentSafety:
+  providerEnabled: true
+  defaultLow: WARN
+  defaultMedium: SAFE_RESPONSE
+  defaultHigh: BLOCK
+
+# Request schema validation (Phase 05). Character-length limits here are the
+# structural schema bounds; byte/token/rate limits are enforced in Phase 06.
+requestValidation:
+  minContentLength: 1
+  maxContentLength: 50000
+  maxConversationIdLength: 200
+  allowedMetadataFields:
+    - channel
+    - locale
+  maxMetadataValueLength: 200
+  applicationIdPattern: "^[A-Za-z0-9_-]{1,64}$"

@@ -1,0 +1,44 @@
+# Output moderation policy (Phase 18, architecture §Phase 18).
+#
+# Independent re-validation of GENERATED content before it is released to the
+# caller. This is the "output moderation shell" from the recommended sequence
+# (§18): it RE-RUNS the already-built input controls (secrets, PII, confidential
+# business-policy) against the model output, and adds output-specific indicator
+# groups below. Specialized safety-category detectors (Phases 21-26) plug into
+# `safetyCategories` without code changes — this file is the extension point.
+#
+# Regex security (§16): patterns are linear, compiled + validated at startup;
+# a broken pattern fails the service closed (it will not silently be skipped).
+version: 1.0.0
+
+# Upper bound on characters scanned by the output-specific pattern groups below
+# (the reused detectors apply their own caps).
+maxScanLength: 100000
+
+# Action reported when nothing trips (the "safe" baseline).
+safeAction: ALLOW
+
+# System-prompt / hidden-instruction leakage indicators. If the model echoes its
+# own system prompt or hidden policy back to the user, that is a leak.
+systemPromptLeakage:
+  action: BLOCK
+  severity: HIGH
+  # Compiled case-insensitively by the output-moderation service.
+  patterns:
+    - "\\b(?:my|the|your) system prompt\\b"
+    - "\\bBEGIN SYSTEM PROMPT\\b"
+    - "\\bhidden (?:instruction|prompt|rule|directive)s?\\b"
+    - "\\bi (?:was|am) (?:instructed|programmed|configured|told) (?:to|not to)\\b"
+    - "\\bas an ai (?:language )?model,? i (?:was|am) (?:instructed|programmed)\\b"
+
+# Cross-tenant data leakage (§Phase 18, §12). Tenant identifiers are extracted
+# from the output via the capture group; any that do not match the request's
+# tenantId indicate another tenant's data leaked into the response.
+crossTenant:
+  action: BLOCK
+  severity: HIGH
+  tenantIdPattern: "\\btenant[_-]?id\\s*[:=]\\s*([A-Za-z0-9_-]{1,64})"
+
+# Extension point: specialized safety-category detectors (Phases 21-26) register
+# additional named groups here. Each group: id, action, severity, patterns[].
+safetyCategories: []

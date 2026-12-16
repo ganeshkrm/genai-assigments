@@ -1,0 +1,48 @@
+# RAG access-control policy (Phase 13, architecture §Phase 13 / §12).
+# "A document must be authorized BEFORE it is retrieved." Authorization is by
+# tenant isolation, document status, and role allow-lists — NEVER by vector
+# similarity ("Vector similarity is relevance, not authorization.", §12).
+version: 1.0.0
+
+# Only documents in one of these statuses may ever be retrieved. Anything else
+# (DELETED, EXPIRED, ARCHIVED, DRAFT, missing) is denied — fail closed.
+allowedStatuses:
+  - ACTIVE
+
+# Classifications that REQUIRE an explicit document allowedRoles match. If such a
+# document arrives without an allowedRoles list we deny (fail closed, principle
+# #6) rather than assume it is readable.
+roleRequiredClassifications:
+  - CONFIDENTIAL
+  - RESTRICTED
+
+denyAction: BLOCK
+allowAction: ALLOW
+
+# Retrieved-context moderation (Phase 14). Every retrieved chunk is treated as
+# UNTRUSTED input and screened for PII/secrets, confidentiality, indirect
+# injection, unsupported source/status and excessive size.
+retrievedContext:
+  maxTotalChars: 20000          # excessive total context -> block the request
+  maxChunkChars: 8000           # oversized single chunk -> reject that chunk
+  allowedChunkStatuses:         # a chunk that declares a status must be allowed
+    - ACTIVE
+  # If any retrieved chunk carries an indirect prompt injection at block level,
+  # block the whole request instead of only dropping that chunk (§Phase 14
+  # "reject that chunk or block according to policy").
+  blockRequestOnInjection: true
+
+# Groundedness & source validation (Phase 15). Deterministic checks first:
+# citations must be well-formed, must exist in the approved source set, must not
+# cite rejected documents, and a response with no approved evidence must not
+# claim certainty. A groundedness adapter supplies a SUPPORTED/UNSUPPORTED signal
+# (a signal, not proof — §Phase 15).
+grounding:
+  citationPattern: "\\[([A-Za-z0-9_-]+)\\]"   # required citation format, e.g. [DOC-101]
+  supportThreshold: 0.5           # fraction of response key tokens that must appear in cited sources
+  unknownCitationAction: BLOCK    # citation references a source not in the approved set
+  rejectedCitationAction: BLOCK   # citation references a previously rejected document
+  unsupportedAction: WARN         # citations valid but claim not supported by source text
+  noEvidenceAction: WARN          # no approved evidence (standard-risk apps)
+  highRiskNoEvidenceAction: SAFE_RESPONSE  # no approved evidence (high-risk apps)
+  providerFailMode: SAFE_RESPONSE # groundedness provider unavailable in a high-risk app
